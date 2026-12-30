@@ -1,0 +1,50 @@
+{% comment %}
+  Product FAQ section for Online Store 2.0 themes.
+  Uses <details> and <summary>, so it opens and closes without JavaScript.
+  Fonts and text colour come from the theme.
+{% endcomment %}
+
+{% if section.blocks.size > 0 %}
+  <div class="product-faq page-width">
+    {% if section.settings.heading != blank %}
+      <h2>{{ section.settings.heading | escape }}</h2>
+    {% endif %}
+
+    {% for block in section.blocks %}
+      <details class="product-faq__item" {{ block.shopify_attributes }}>
+        <summary>{{ block.settings.question | escape }}</summary>
+        <div class="product-faq__answer">{{ block.settings.answer }}</div>
+      </details>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% stylesheet %}
+  .product-faq { max-width: 48rem; margin: 0 auto; padding: 2.5rem 1.25rem; }
+  .product-faq__item { border-bottom: 1px solid; }
+  .product-faq__item summary { cursor: pointer; padding: 1rem 0; font-weight: 600; }
+  .product-faq__answer { padding-bottom: 1rem; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Product FAQ",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Questions about this product" }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How long does delivery take?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Add your delivery times here.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Product FAQ", "blocks": [{ "type": "question" }] }
+  ]
+}
+{% endschema %}
